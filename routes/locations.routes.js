@@ -6,7 +6,7 @@ const Location = require("../models/Location");
 router.get("/locations", async (req, res) => {
   try {
     const data = await Location.find()
-      .sort({ createdAt: -1 })
+      .sort({ reportedAt: -1 }) // ✅ FIX: guna field sebenar
       .limit(200);
 
     res.json(data);

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hazards</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- TOP -->
+    <div class="topbar">
+      <div class="title">
+        <h1>Hazard Markers</h1>
+        <div class="subtitle">Markers served from the backend</div>
+
+        <div class="navrow">
+          <a class="navlink" href="/dashboard.html">📍 Locations</a>
+          <a class="navlink navlink-active" href="/hazards.html">⚠️ Hazards</a>
+        </div>
+
+        <div class="pill" style="margin-top:10px;">
+          <span class="dot"></span>
+          <span id="statusText">Connected</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="refreshBtn">Refresh</button>
+      </div>
+    </div>
+
+    <!-- CARD -->
+    <div class="card">
+      <div class="statbar">
+        <div class="stats">
+          <span>Markers:</span> <span class="badge" id="count">0</span>
+          <span>Last update:</span> <span class="badge" id="lastUpdate">-</span>
+        </div>
+        <div class="muted">
+          API: <span class="mono">/api/hazards</span>
+        </div>
+      </div>
+
+      <div class="table-container table-container-hazards">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:220px;">Title</th>
+              <th style="width:130px;">Type</th>
+              <th style="width:110px;">Severity</th>
+              <th>Description</th>
+              <th style="width:220px;">Coordinates</th>
+              <th style="width:190px;">Date/Time</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="footer">
+        <div>Tip: You can open the raw JSON for quick checking.</div>
+        <div><a class="link" href="/api/hazards" target="_blank">Open raw JSON</a></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const els = {
+      statusText: document.getElementById("statusText"),
+      refreshBtn: document.getElementById("refreshBtn"),
+      tbody: document.getElementById("tbody"),
+      count: document.getElementById("count"),
+      lastUpdate: document.getElementById("lastUpdate"),
+    };
+
+    function formatDate(iso){
+      try { return new Date(iso).toLocaleString(); }
+      catch(e){ return iso || "-"; }
+    }
+
+    function setStatus(ok, msg){
+      els.statusText.textContent = msg;
+      els.statusText.style.color = ok ? "var(--text)" : "var(--danger)";
+      const dot = document.querySelector(".dot");
+      if(dot) dot.style.background = ok ? "var(--accent)" : "var(--danger)";
+    }
+
+    async function loadHazards(){
+      try{
+        const res = await fetch("/api/hazards");
+        if(!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+
+        els.tbody.innerHTML = "";
+
+        const arr = Array.isArray(data) ? data : [];
+        if(arr.length === 0){
+          els.tbody.innerHTML = `
+            <tr>
+              <td colspan="6" class="empty-cell">
+                No hazard markers yet.
+              </td>
+            </tr>
+          `;
+        } else {
+          arr.forEach(h => {
+            const sev = Number(h.severity ?? 1);
+            const sevBadge = `<span class="badge mono">S${sev}</span>`;
+
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+              <td data-label="Title"><b>${h.title || "-"}</b></td>
+              <td data-label="Type" class="muted">${h.type || "-"}</td>
+              <td data-label="Severity">${sevBadge}</td>
+              <td data-label="Description">${h.description || "-"}</td>
+              <td data-label="Coordinates" class="mono">${h.lat ?? ""}, ${h.lng ?? ""}</td>
+              <td data-label="Date/Time" class="nowrap">${formatDate(h.createdAt)}</td>
+            `;
+            els.tbody.appendChild(tr);
+          });
+        }
+
+        els.count.textContent = arr.length;
+        els.lastUpdate.textContent = new Date().toLocaleString();
+        setStatus(true, "Connected");
+      }catch(err){
+        setStatus(false, "Disconnected");
+        console.error("Hazards fetch failed:", err);
+      }
+    }
+
+    els.refreshBtn.addEventListener("click", loadHazards);
+    loadHazards();
+  </script>
+</body>
+</html>

@@ -4,18 +4,27 @@ const Location = require("../models/Location");
 
 router.post("/location", async (req, res) => {
   try {
-    const { name, lat, lng, address } = req.body;
-    const userAgent = req.headers["user-agent"] || "Unknown";
+    const { userId, name, lat, lng, address, userAgent } = req.body;
 
-    await Location.create({
+
+    const headerUA = req.headers["user-agent"] || "Unknown";
+    const finalUA =
+      (typeof userAgent === "string" && userAgent.trim().length > 0)
+        ? userAgent.trim()
+        : headerUA;
+
+    const doc = await Location.create({
+      userId: userId || null,
       name,
       lat,
       lng,
-      address,
-      userAgent
+      address: address || null,
+      userAgent: finalUA,
+      headerUserAgent: headerUA,
+      reportedAt: new Date()
     });
 
-    res.json({ success: true, message: "Location saved to database" });
+    res.json({ success: true, message: "Location saved to database", id: doc._id });
   } catch (err) {
     res.status(500).json({ success: false, error: err.message });
   }

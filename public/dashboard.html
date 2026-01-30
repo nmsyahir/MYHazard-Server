@@ -3,179 +3,28 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>ICT602 Dashboard</title>
-  <style>
-    :root{
-      --bg:#0b1220;
-      --card:#0f1a33;
-      --muted:#94a3b8;
-      --text:#e5e7eb;
-      --line:rgba(255,255,255,.08);
-      --accent:#22c55e;
-      --danger:#ef4444;
-      --shadow: 0 12px 30px rgba(0,0,0,.35);
-      --radius: 16px;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
-    }
-    *{box-sizing:border-box}
-    body{
-      margin:0; font-family:var(--sans);
-      background: radial-gradient(1200px 600px at 15% 0%, rgba(34,197,94,.18), transparent 60%),
-                  radial-gradient(900px 600px at 80% 20%, rgba(59,130,246,.18), transparent 55%),
-                  var(--bg);
-      color:var(--text);
-      padding: 24px;
-    }
-    .container{max-width:1200px; margin:0 auto;}
-    .topbar{
-      display:flex; gap:14px; align-items:flex-start; justify-content:space-between; flex-wrap:wrap;
-      margin-bottom:16px;
-    }
-    .title{
-      display:flex; flex-direction:column; gap:6px;
-    }
-    .title h1{margin:0; font-size:22px; letter-spacing:.2px}
-    .subtitle{color:var(--muted); font-size:13px}
-    .pill{
-      display:inline-flex; align-items:center; gap:8px;
-      padding:8px 10px; border:1px solid var(--line);
-      border-radius:999px; background:rgba(255,255,255,.03);
-      font-size:12px; color:var(--muted);
-    }
-    .dot{
-      width:8px; height:8px; border-radius:999px; background:var(--accent);
-      box-shadow:0 0 0 6px rgba(34,197,94,.12);
-    }
-    .controls{
-      display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:flex-end;
-    }
-    .card{
-      background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
-      border:1px solid var(--line);
-      border-radius:var(--radius);
-      box-shadow:var(--shadow);
-      overflow:hidden;
-    }
-    .card-header{
-      padding:14px 14px 10px 14px;
-      display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap;
-      border-bottom:1px solid var(--line);
-    }
-    .left-tools{display:flex; gap:10px; align-items:center; flex-wrap:wrap;}
-    .right-tools{display:flex; gap:10px; align-items:center; flex-wrap:wrap;}
-    input, select, button{
-      font-family:var(--sans);
-      border-radius:12px;
-      border:1px solid var(--line);
-      background:rgba(255,255,255,.03);
-      color:var(--text);
-      padding:10px 12px;
-      outline:none;
-      font-size:13px;
-    }
-    input::placeholder{color:rgba(148,163,184,.8)}
-    button{
-      cursor:pointer;
-      transition: transform .05s ease, background .2s ease, border-color .2s ease;
-    }
-    button:hover{background:rgba(255,255,255,.06)}
-    button:active{transform: translateY(1px)}
-    .btn-primary{
-      border-color: rgba(34,197,94,.35);
-      background: rgba(34,197,94,.12);
-    }
-    .btn-danger{
-      border-color: rgba(239,68,68,.35);
-      background: rgba(239,68,68,.10);
-    }
-    .statbar{
-      padding:10px 14px;
-      display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap;
-      color:var(--muted);
-      font-size:12px;
-      border-bottom:1px solid var(--line);
-    }
-    .stats{display:flex; gap:10px; align-items:center; flex-wrap:wrap;}
-    .badge{
-      font-family:var(--mono);
-      font-size:12px;
-      padding:4px 8px;
-      border-radius:999px;
-      border:1px solid var(--line);
-      background:rgba(255,255,255,.03);
-      color:var(--text);
-    }
-
-    table{width:100%; border-collapse:separate; border-spacing:0;}
-    thead th{
-      text-align:left;
-      font-size:12px;
-      color:var(--muted);
-      padding:12px 14px;
-      border-bottom:1px solid var(--line);
-      background:rgba(255,255,255,.02);
-      position:sticky; top:0; z-index:1;
-    }
-    tbody td{
-      padding:12px 14px;
-      border-bottom:1px solid var(--line);
-      font-size:13px;
-      vertical-align:top;
-    }
-    tbody tr:hover{background:rgba(255,255,255,.03)}
-    .muted{color:var(--muted)}
-    .mono{font-family:var(--mono)}
-    .name{
-      font-weight:600;
-      display:flex; align-items:center; gap:10px;
-    }
-    .mini-dot{
-      width:9px; height:9px; border-radius:999px;
-      background: rgba(59,130,246,.9);
-      box-shadow:0 0 0 6px rgba(59,130,246,.12);
-      flex:0 0 auto;
-    }
-    .latlng{
-      display:flex; gap:8px; flex-wrap:wrap;
-    }
-    .nowrap{white-space:nowrap}
-    .footer{
-      padding:12px 14px;
-      display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap;
-      color:var(--muted);
-      font-size:12px;
-    }
-    .link{
-      color:rgba(147,197,253,.95);
-      text-decoration:none;
-    }
-    .link:hover{text-decoration:underline}
-    @media (max-width: 780px){
-      body{padding:14px}
-      .card-header{gap:10px}
-      thead{display:none}
-      tbody td{display:block; border-bottom:none; padding:10px 14px}
-      tbody tr{border-bottom:1px solid var(--line)}
-      tbody td::before{
-        content: attr(data-label);
-        display:block;
-        color:var(--muted);
-        font-size:11px;
-        margin-bottom:4px;
-      }
-      .nowrap{white-space:normal}
-    }
-  </style>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="/style.css" />
 </head>
 
 <body>
   <div class="container">
+
+    <!-- TOP -->
     <div class="topbar">
       <div class="title">
-        <h1>ICT602 Location Reports</h1>
-        <div class="subtitle">Live dashboard for received GPS reports (MongoDB Atlas)</div>
-        <div class="pill"><span class="dot"></span><span id="statusText">Connected</span></div>
+        <h1>Location Dashboard</h1>
+        <div class="subtitle">Live reports from users</div>
+
+        <div class="navrow">
+          <a class="navlink navlink-active" href="/dashboard.html">📍 Locations</a>
+          <a class="navlink" href="/hazards.html">⚠️ Hazards</a>
+        </div>
+
+        <div class="pill" style="margin-top:10px;">
+          <span class="dot"></span>
+          <span id="statusText">Connected</span>
+        </div>
       </div>
 
       <div class="controls">
@@ -185,6 +34,7 @@
       </div>
     </div>
 
+    <!-- CARD -->
     <div class="card">
       <div class="card-header">
         <div class="left-tools">
@@ -215,7 +65,7 @@
         </div>
       </div>
 
-      <div style="overflow:auto; max-height:70vh;">
+      <div class="table-container">
         <table>
           <thead>
             <tr>
@@ -231,10 +81,11 @@
       </div>
 
       <div class="footer">
-        <div>Tip: Use search to filter quickly during demo video.</div>
+        <div>Tip: Use search to filter quickly during demo.</div>
         <div><a class="link" href="/api/locations" target="_blank">Open raw JSON</a></div>
       </div>
     </div>
+
   </div>
 
   <script>
@@ -256,15 +107,24 @@
       lastUpdate: document.getElementById("lastUpdate"),
     };
 
+    // ✅ Always use reportedAt if present, fallback to createdAt, else null
+    function getRecordTime(x){
+      return x?.reportedAt || x?.createdAt || null;
+    }
+
+    // ✅ Robust date formatter (never shows "Invalid Date")
     function formatDate(iso){
-      try { return new Date(iso).toLocaleString(); }
-      catch(e){ return iso || "-"; }
+      if(!iso) return "-";
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return "-";
+      return d.toLocaleString();
     }
 
     function setStatus(ok, msg){
       els.statusText.textContent = msg;
       els.statusText.style.color = ok ? "var(--text)" : "var(--danger)";
-      document.querySelector(".dot").style.background = ok ? "var(--accent)" : "var(--danger)";
+      const dot = document.querySelector(".dot");
+      if(dot) dot.style.background = ok ? "var(--accent)" : "var(--danger)";
     }
 
     function applyFilterAndRender(){
@@ -274,14 +134,20 @@
 
       let data = [...allData];
 
-      // sort
-      data.sort((a,b) => {
-        const ta = new Date(a.createdAt || 0).getTime();
-        const tb = new Date(b.createdAt || 0).getTime();
-        return sortDir === "desc" ? (tb - ta) : (ta - tb);
-      });
+    data.sort((a, b) => {
+  const uaA = (a.userAgent || "").toLowerCase().includes("android");
+  const uaB = (b.userAgent || "").toLowerCase().includes("android");
 
-      // filter
+  // 1️⃣ Android entries first
+  if (uaA !== uaB) return uaB - uaA;
+
+  // 2️⃣ Then sort by time
+  const ta = new Date(getRecordTime(a) || 0).getTime();
+  const tb = new Date(getRecordTime(b) || 0).getTime();
+  return sortDir === "desc" ? (tb - ta) : (ta - tb);
+});
+
+
       if(q){
         data = data.filter(x => {
           const name = (x.name || "").toLowerCase();
@@ -291,31 +157,42 @@
         });
       }
 
-      // limit
       data = data.slice(0, limit);
 
-      // render
       els.tbody.innerHTML = "";
-      data.forEach(x => {
-        const coords = `
-          <div class="latlng">
-            <span class="badge mono">lat ${x.lat ?? ""}</span>
-            <span class="badge mono">lng ${x.lng ?? ""}</span>
-          </div>
-        `;
 
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td data-label="Name">
-            <div class="name"><span class="mini-dot"></span><span>${x.name || "-"}</span></div>
-          </td>
-          <td data-label="Date/Time" class="nowrap">${formatDate(x.createdAt)}</td>
-          <td data-label="User-Agent" class="muted">${x.userAgent || "-"}</td>
-          <td data-label="Address">${x.address || "-"}</td>
-          <td data-label="Coordinates">${coords}</td>
+      if(data.length === 0){
+        els.tbody.innerHTML = `
+          <tr>
+            <td colspan="5" class="empty-cell">
+              No location reports yet.
+            </td>
+          </tr>
         `;
-        els.tbody.appendChild(tr);
-      });
+      } else {
+        data.forEach(x => {
+          const coords = `
+            <div class="latlng">
+              <span class="badge mono">lat ${x.lat ?? ""}</span>
+              <span class="badge mono">lng ${x.lng ?? ""}</span>
+            </div>
+          `;
+
+          const recordTime = getRecordTime(x);
+
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td data-label="Name">
+              <div class="name"><span class="mini-dot"></span><span>${x.name || "-"}</span></div>
+            </td>
+            <td data-label="Date/Time" class="nowrap">${formatDate(recordTime)}</td>
+            <td data-label="User-Agent" class="muted">${x.userAgent || "-"}</td>
+            <td data-label="Address">${x.address || "-"}</td>
+            <td data-label="Coordinates">${coords}</td>
+          `;
+          els.tbody.appendChild(tr);
+        });
+      }
 
       els.count.textContent = data.length;
       els.lastUpdate.textContent = new Date().toLocaleString();
@@ -323,14 +200,15 @@
 
     async function load(){
       try{
-        setStatus(true, "Connected");
         const res = await fetch("/api/locations");
+        if(!res.ok) throw new Error("HTTP " + res.status);
         const json = await res.json();
         allData = Array.isArray(json) ? json : [];
         applyFilterAndRender();
+        setStatus(true, "Connected");
       }catch(err){
         setStatus(false, "Disconnected");
-        console.error(err);
+        console.error("Locations fetch failed:", err);
       }
     }
 
@@ -351,7 +229,6 @@
     });
 
     els.refreshBtn.addEventListener("click", load);
-
     els.search.addEventListener("input", applyFilterAndRender);
     els.sort.addEventListener("change", applyFilterAndRender);
     els.limit.addEventListener("change", applyFilterAndRender);
@@ -361,7 +238,6 @@
       applyFilterAndRender();
     });
 
-    // init
     load();
     startAuto();
   </script>
